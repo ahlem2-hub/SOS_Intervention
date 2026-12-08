@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:background="#FFFFFF">
+
+    <ImageView
+        android:id="@+id/imageSpecialite"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:src="@android:drawable/ic_menu_info_details"
+        android:contentDescription="Icône spécialité"
+        android:layout_marginEnd="12dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/textNom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nom expert"
+            android:textStyle="bold"
+            android:textSize="17sp"
+            android:textColor="#000000" />
+
+        <TextView
+            android:id="@+id/textSpecialite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Spécialité"
+            android:textSize="14sp"
+            android:textColor="#555555" />
+
+        <TextView
+            android:id="@+id/textTarif"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="45 DT/h"
+            android:textSize="14sp"
+            android:textColor="#000000" />
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/indicateurDisponibilite"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:background="#00C853" />
+
+</LinearLayout>
