@@ -1,4 +1,3 @@
-
 package com.example.sos_intervention;
 
 import android.app.Activity;
@@ -9,47 +8,53 @@ import android.widget.Switch;
 
 import java.util.ArrayList;
 
+// Hedhi el page el ra2isiya (MainActivity) elli taffichi el liste mta3 el experts w tfiltrihom
 public class MainActivity extends Activity {
 
+    // Ndeclariw el composants graphiques (el Switch mta3 disponible w el ListView)
     private Switch switchDisponibles;
     private ListView listViewExperts;
 
+    // Zouz listes : wahda fiha el experts el koll, w wahda fiha ken elli maffichyin tawa 3al ecran
     private ArrayList<Expert> tousLesExperts;
     private ArrayList<Expert> expertsAffiches;
 
+    // El adapter elli yorbot el liste bel ListView
     private ExpertAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Norbtou el code Java bel fichier design XML activity_main
         setContentView(R.layout.activity_main);
 
+        // Njibou el Switch w el ListView mel XML b les IDs mte3hom
         switchDisponibles = findViewById(R.id.switchDisponibles);
         listViewExperts = findViewById(R.id.listViewExperts);
 
-        // 1. إنشاء قائمة الخبراء
+        // 1. Nasn3ou el zouz listes farghin f el memory
         tousLesExperts = new ArrayList<>();
         expertsAffiches = new ArrayList<>();
 
-        // 2. إضافة الخبراء
+        // 2. N3abbiw el liste el aslya b les 12 experts
         chargerExperts();
 
-        // 3. نسخ الخبراء للقائمة المعروضة
+        // 3. F el bdaya ncopiw el experts el koll lel liste elli bech taffichi
         expertsAffiches.addAll(tousLesExperts);
 
-        // 4. إنشاء Adapter مرة واحدة فقط
+        // 4. Nasn3ou el Adapter marra wahda bark w norbtouh bel ListView
         adapter = new ExpertAdapter(this, expertsAffiches);
         listViewExperts.setAdapter(adapter);
 
-        // 5. تغيير القائمة حسب حالة Switch
+        // 5. Ki el user yenzel 3al Switch (yaktivi wala ydesaktivi el filtre)
         switchDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> {
 
-            // 6. تحديث القائمة المعروضة
+            // 6. Nfarrghou el liste elli taffichi bech n3awdou n3abbiwha 7asb el filtre
             expertsAffiches.clear();
 
             if (isChecked) {
 
-                // عرض الخبراء المتوفرين فقط
+                // Ken el Switch ON : ndourou 3al experts el koll w nhezou ken el disponibles
                 for (Expert expert : tousLesExperts) {
                     if (expert.isEstDisponible()) {
                         expertsAffiches.add(expert);
@@ -58,24 +63,27 @@ public class MainActivity extends Activity {
 
             } else {
 
-                // عرض جميع الخبراء
+                // Ken el Switch OFF : nrajj3ou el experts el koll
                 expertsAffiches.addAll(tousLesExperts);
             }
 
-            // 7. تحديث Adapter الموجود دون إنشاء واحد جديد
+            // 7. Nupdati el Adapter bel liste el jdida men ghir manasn3ou adapter jdid
+            // (Mola7dha : khater expertsAffiches w l'adapter ypartagiw nafss el reference, clear() f el adapter tfarragh expertsAffiches zeda, ama hedhi tekhdem mrigla bel liste el jdida)
             adapter.clear();
             adapter.addAll(expertsAffiches);
-            adapter.notifyDataSetChanged();
+            adapter.notifyDataSetChanged(); // N9oulou lel ListView : "Tbadlet el data, 3awed affichiha !"
         });
 
-        // 8. عند الضغط على خبير نفتح DetailActivity
+        // 8. Ki el user yenzel 3la ay expert f el liste, n7ellou el page mta3 les details (DetailActivity)
         listViewExperts.setOnItemClickListener((parent, view, position, id) -> {
 
+            // Njibou el expert elli nzel 3lih el user 7asb el position mte3ou f el liste
             Expert expert = expertsAffiches.get(position);
 
+            // Nasn3ou Intent bech net3addaw men MainActivity l DetailActivity
             Intent intent = new Intent(MainActivity.this, DetailActivity.class);
 
-            // 9. إرسال معلومات الخبير باستعمال WK
+            // 9. Nab3thou ma3loumet el expert el koll lel page el thenya b les clés "WK_..."
             intent.putExtra("WK_EXPERT_NOM", expert.getNom());
             intent.putExtra("WK_EXPERT_SPECIALITE", expert.getSpecialite());
             intent.putExtra("WK_EXPERT_TARIF", expert.getTarifHoraire());
@@ -86,17 +94,19 @@ public class MainActivity extends Activity {
             intent.putExtra("WK_EXPERT_DISPONIBLE", expert.isEstDisponible());
             intent.putExtra("WK_EXPERT_ICONE", expert.getIconeResId());
 
-            // 10. إرسال ترتيب الخبير وعدد الخبراء في القائمة المعروضة
+            // 10. Nab3thou zeda el position mta3 el expert w 9addech men expert mawjoud f el liste tawa
             intent.putExtra("WK_POSITION", position);
             intent.putExtra("WK_TOTAL", expertsAffiches.size());
 
+            // Nlanci el page DetailActivity
             startActivity(intent);
         });
     }
 
+    // Methode privee fiha données fictives (12 experts) bech ntestiw bihom el application
     private void chargerExperts() {
 
-        // 1. إضافة 12 خبير بمعلومات تجريبية
+        // 1. Nzidou 12 expert (esm, specialite, soum, tel, email, GPS lat/long, disponible, icone)
 
         tousLesExperts.add(new Expert(
                 "Ahmed Ben Ali", "Plombier", 45,
