@@ -1,9 +1,16 @@
+<<<<<<< HEAD
 package com.example.sos_intervention; // Baddel el package ken ismou mo5talef
 
 import java.io.Serializable;
 
 // les donnee mt3 expert
 public class Expert implements Serializable {
+=======
+package com.example.sos_intervention;
+
+public class Expert {
+
+>>>>>>> origin/main
     private String nom;
     private String specialite;
     private double tarifHoraire;
@@ -14,9 +21,17 @@ public class Expert implements Serializable {
     private boolean estDisponible;
     private int iconeResId;
 
+<<<<<<< HEAD
     // 3. دالة البناء لتهيئة جميع معلومات الخبير
     public Expert(String nom, String specialite, double tarifHoraire, String telephone,
                   String email, double latitude, double longitude, boolean estDisponible, int iconeResId) {
+=======
+    public Expert(String nom, String specialite, double tarifHoraire,
+                  String telephone, String email,
+                  double latitude, double longitude,
+                  boolean estDisponible, int iconeResId) {
+
+>>>>>>> origin/main
         this.nom = nom;
         this.specialite = specialite;
         this.tarifHoraire = tarifHoraire;
@@ -28,6 +43,7 @@ public class Expert implements Serializable {
         this.iconeResId = iconeResId;
     }
 
+<<<<<<< HEAD
     // 4. دوال جلب البيانات (Getters)
     public String getNom() { return nom; }
     public String getSpecialite() { return specialite; }
@@ -38,4 +54,41 @@ public class Expert implements Serializable {
     public double getLongitude() { return longitude; }
     public boolean isEstDisponible() { return estDisponible; }
     public int getIconeResId() { return iconeResId; }
+=======
+    public String getNom() {
+        return nom;
+    }
+
+    public String getSpecialite() {
+        return specialite;
+    }
+
+    public double getTarifHoraire() {
+        return tarifHoraire;
+    }
+
+    public String getTelephone() {
+        return telephone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public boolean isEstDisponible() {
+        return estDisponible;
+    }
+
+    public int getIconeResId() {
+        return iconeResId;
+    }
+>>>>>>> origin/main
 }

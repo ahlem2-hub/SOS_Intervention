@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:padding="20dp"
+        android:elevation="4dp">
+
+
+        <TextView
+            android:id="@+id/tvDetailRang"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:background="#E3F2FD"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="Intervenant n°1 sur 12"
+            android:textColor="#1565C0"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <ImageView
+            android:id="@+id/ivDetailIcone"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:src="@android:drawable/ic_menu_manage"
+            android:contentDescription="Icône spécialité" />
+
+        <TextView
+            android:id="@+id/tvDetailNom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="Nom de l'expert"
+            android:textColor="#212121"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+
+        <TextView
+            android:id="@+id/tvDetailSpecialite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:text="Spécialité"
+            android:textColor="#616161"
+            android:textSize="16sp" />
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:id="@+id/tvDetailStatut"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Disponible"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:textSize="15sp"
+                android:layout_marginEnd="20dp" />
+
+            <TextView
+                android:id="@+id/tvDetailTarif"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="50.0 DT/h"
+                android:textStyle="bold"
+                android:textColor="#D84315"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E0E0E0"
+            android:layout_marginVertical="16dp" />
+
+
+        <TextView
+            android:id="@+id/tvDetailTelephone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Téléphone : +216 00 000 000"
+            android:textSize="15sp"
+            android:textColor="#333333"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvDetailEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email : expert@exemple.tn"
+            android:textSize="15sp"
+            android:textColor="#333333"
+            android:layout_marginBottom="24dp" />
+
+
+        <Button
+            android:id="@+id/btnAppeler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Appeler l'expert"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnLocaliser"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Localiser sur la carte"
+            android:backgroundTint="#1565C0"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnDevis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Demander un devis"
+            android:backgroundTint="#EF6C00"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+</ScrollView>
