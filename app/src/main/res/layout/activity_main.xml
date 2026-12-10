@@ -1,133 +1,121 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
+    android:orientation="vertical"
+    android:padding="20dp"
     android:background="#F2F6FC">
 
+    <!-- 1. En-tete de l'application -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
-
-        <!-- Header -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="22dp"
-            android:background="#102A43">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="SOS INTERVENTION"
-                android:textColor="#35D0BA"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.12" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Trouvez votre expert"
-                android:textColor="#FFFFFF"
-                android:textSize="27sp"
-                android:textStyle="bold"
-                android:layout_marginTop="12dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Des professionnels prêts à vous aider."
-                android:textColor="#C5D5E5"
-                android:textSize="14sp"
-                android:layout_marginTop="7dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ANNUAIRE PROFESSIONNEL"
-                android:textColor="#102A43"
-                android:textStyle="bold"
-                android:textSize="11sp"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="7dp"
-                android:background="#35D0BA"
-                android:layout_marginTop="20dp" />
-
-        </LinearLayout>
-
-        <!-- Section filtre -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Disponibilité"
-            android:textColor="#102A43"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            android:layout_marginTop="25dp"
-            android:layout_marginBottom="10dp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:background="#FFFFFF"
-            android:elevation="3dp">
-
-            <Switch
-                android:id="@+id/switchDisponibles"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Afficher uniquement les disponibles"
-                android:textColor="#243B53"
-                android:textSize="14sp"
-                android:checked="false"
-                android:padding="5dp" />
-
-        </LinearLayout>
-
-        <!-- Liste des experts -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Nos experts"
-            android:textColor="#102A43"
-            android:textSize="21sp"
-            android:textStyle="bold"
-            android:layout_marginTop="25dp" />
+        android:padding="22dp"
+        android:background="#102A43">
 
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Consultez les profils et choisissez votre professionnel."
-            android:textColor="#718096"
+            android:text="SOS INTERVENTION"
+            android:textColor="#35D0BA"
             android:textSize="13sp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="12dp" />
-
-        <ListView
-            android:id="@+id/listViewExperts"
-            android:layout_width="match_parent"
-            android:layout_height="450dp"
-            android:background="#FFFFFF"
-            android:divider="#E8EEF5"
-            android:dividerHeight="1dp"
-            android:padding="5dp"
-            android:clipToPadding="false" />
+            android:textStyle="bold"
+            android:letterSpacing="0.12" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="SOS INTERVENTION • Votre service de confiance"
-            android:textColor="#8493A5"
+            android:text="Trouvez votre expert"
+            android:textColor="#FFFFFF"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Des professionnels prêts à vous aider."
+            android:textColor="#C5D5E5"
+            android:textSize="14sp"
+            android:layout_marginTop="7dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ANNUAIRE PROFESSIONNEL"
+            android:textColor="#102A43"
+            android:textStyle="bold"
             android:textSize="11sp"
-            android:gravity="center"
-            android:padding="18dp" />
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp"
+            android:background="#35D0BA"
+            android:layout_marginTop="20dp" />
 
     </LinearLayout>
 
-</ScrollView>
+    <!-- 2. Titre disponibilité -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Disponibilité"
+        android:textColor="#102A43"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="10dp" />
+
+    <!-- 3. Carte Switch -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#FFFFFF"
+        android:elevation="3dp">
+
+        <Switch
+            android:id="@+id/switchDisponibles"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Afficher uniquement les disponibles"
+            android:textColor="#243B53"
+            android:textSize="14sp"
+            android:checked="false"
+            android:padding="5dp" />
+
+    </LinearLayout>
+
+    <!-- 4. Titre liste experts -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nos experts"
+        android:textColor="#102A43"
+        android:textSize="21sp"
+        android:textStyle="bold"
+        android:layout_marginTop="20dp" />
+
+    <!-- 5. Description -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Consultez les profils et choisissez votre professionnel."
+        android:textColor="#718096"
+        android:textSize="13sp"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="12dp" />
+
+    <!-- 6. Liste avec scroll automatique -->
+    <ListView
+        android:id="@+id/listViewExperts"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#FFFFFF"
+        android:divider="#E8EEF5"
+        android:dividerHeight="1dp"
+        android:padding="5dp"
+        android:clipToPadding="false" />
+
+</LinearLayout>
