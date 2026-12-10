@@ -99,20 +99,20 @@ public class DetailActivity extends AppCompatActivity {
         });
 
         btnDevis.setOnClickListener(v -> {
-            //creer un intent implicite de type (action sendto) bech na3ml cible ken ala les app de envoie des messages
-            Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
-            //definition de mail mtee ili bech youselou l messages 3ala email moch 3ala sms
-            emailIntent.setData(Uri.parse("mailto:" + email));
-            //extra objet ta3ml remplissage auto lel ojbet mte3 lmail lel les app kima (outlook ,gmail)
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Demande de devis - Intervention " + specialite);
 
             // messgae ili bech nektbou fil mail
+            String sujet = "Demande de devis - Intervention " + specialite;
             String corpsMessage = "Bonjour " + nom + ",\n\n"
                     + "Je souhaite obtenir un devis pour une intervention urgente en tant que " + specialite + ".\n"
                     + "Merci de me recontacter dès que possible.\n\n"
-                    + "Cordialement,\n"
-                    + "Ahlem Hichri";
-             // bech nhot lmessage fil intent ili aamltou
+                    + "Cordialement,\n";
+            //creer un intent implicite de type (action sendto) bech na3ml cible ken ala les app de envoie des messages
+            Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+            //definition de mail mtee ili bech youselou l messages 3ala email moch 3ala sms
+            emailIntent.setData(Uri.parse("mailto:"));
+            emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{email});
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, sujet);
+            // bech nhot lmessage fil intent ili aamltou
             emailIntent.putExtra(Intent.EXTRA_TEXT, corpsMessage);
             lancerIntentSecurise(emailIntent, "Aucune application de messagerie n'est installée.");
         });
