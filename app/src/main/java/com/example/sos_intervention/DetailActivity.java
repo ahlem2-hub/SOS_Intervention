@@ -46,17 +46,17 @@ public class DetailActivity extends AppCompatActivity {
         //bech ne5ou les donnes min 3and l'activite main
         Intent intentRecu = getIntent();
         if (intentRecu != null) {
-            nom = intentRecu.getStringExtra(Constants.EXTRA_NOM);
-            specialite = intentRecu.getStringExtra(Constants.EXTRA_SPECIALITE);
-            tarif = intentRecu.getDoubleExtra(Constants.EXTRA_TARIF, 0.0);
-            telephone = intentRecu.getStringExtra(Constants.EXTRA_TELEPHONE);
-            email = intentRecu.getStringExtra(Constants.EXTRA_EMAIL);
-            latitude = intentRecu.getDoubleExtra(Constants.EXTRA_LATITUDE, 0.0);
-            longitude = intentRecu.getDoubleExtra(Constants.EXTRA_LONGITUDE, 0.0);
-            estDisponible = intentRecu.getBooleanExtra(Constants.EXTRA_DISPONIBLE, false);
-            iconeResId = intentRecu.getIntExtra(Constants.EXTRA_ICONE, android.R.drawable.ic_menu_manage);
-            position = intentRecu.getIntExtra(Constants.EXTRA_POSITION, 0);
-            total = intentRecu.getIntExtra(Constants.EXTRA_TOTAL, 0);
+            nom = intentRecu.getStringExtra(Constants.KEY_NOM);
+            specialite = intentRecu.getStringExtra(Constants.KEY_SPECIALITE);
+            tarif = intentRecu.getDoubleExtra(Constants.KEY_TARIF, 0.0);
+            telephone = intentRecu.getStringExtra(Constants.KEY_TELEPHONE);
+            email = intentRecu.getStringExtra(Constants.KEY_EMAIL);
+            latitude = intentRecu.getDoubleExtra(Constants.KEY_LATITUDE, 0.0);
+            longitude = intentRecu.getDoubleExtra(Constants.KEY_LONGITUDE, 0.0);
+            estDisponible = intentRecu.getBooleanExtra(Constants.KEY_DISPO, false);
+            iconeResId = intentRecu.getIntExtra(Constants.KEY_ICONE, android.R.drawable.ic_menu_manage);
+            position = intentRecu.getIntExtra(Constants.KEY_POSITION, 0);
+            total = intentRecu.getIntExtra(Constants.KEY_TOTAL, 0);
 
             // affichage mtee position mtee kol wehed haseb liste fil main
             tvRang.setText("Intervenant n°" + (position + 1) + " sur " + total);
